@@ -11,58 +11,58 @@
   --color-brand-cyan: #0891B2;
 }
 
-/* Luxury Light Theme Visual System */
+/* Luxury Dark Theme Visual System */
 body {
-  background-color: #FAFBFC;
-  color: #0F172A;
+  background-color: #05070F;
+  color: #F8FAFC;
   font-family: var(--font-sans);
   overflow-x: hidden;
-  background-image: radial-gradient(at 0% 0%, rgba(245, 243, 255, 0.5) 0px, transparent 50%),
-                    radial-gradient(at 50% 0%, rgba(239, 246, 255, 0.4) 0px, transparent 50%),
-                    radial-gradient(at 100% 0%, rgba(236, 254, 255, 0.5) 0px, transparent 50%);
+  background-image: radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 50% 0%, rgba(37, 99, 235, 0.1) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(8, 145, 178, 0.15) 0px, transparent 50%);
   background-attachment: fixed;
 }
 
-/* Premium Crystal Glassmorphism Styles */
+/* Premium Crystal Glassmorphism Styles (Dark Theme Optimized) */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(13, 18, 33, 0.75);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.03),
-              0 1px 3px rgba(15, 23, 42, 0.01),
-              inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5),
+              0 1px 3px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .glass-panel-heavy {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(13, 18, 33, 0.92);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.06),
-              0 4px 12px rgba(15, 23, 42, 0.02),
-              inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6),
+              0 4px 12px rgba(0, 0, 0, 0.3),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(13, 18, 33, 0.5);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.02),
-              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(124, 58, 237, 0.25);
-  box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.08),
-              0 1px 4px rgba(124, 58, 237, 0.02);
+  background: rgba(20, 26, 46, 0.8);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.25),
+              0 1px 4px rgba(124, 58, 237, 0.1);
   transform: translateY(-4px) scale(1.01);
 }
 
-/* Beautiful light aurora orbs & reflections */
+/* Beautiful dark aurora orbs & reflections */
 .aurora-bg {
   position: fixed;
   top: 0;
@@ -70,7 +70,7 @@ body {
   right: 0;
   bottom: 0;
   z-index: -1;
-  background-color: #FAFBFC;
+  background-color: #05070F;
   overflow: hidden;
   pointer-events: none;
 }
@@ -140,19 +140,19 @@ body {
   font-size: 1.25rem;
   margin-top: 1.25rem;
   margin-bottom: 0.6rem;
-  color: #0F172A;
+  color: #F8FAFC;
 }
 .markdown-body p {
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 0.85rem;
-  color: #334155;
+  color: #CBD5E1;
 }
 .markdown-body ul {
   list-style-type: disc;
   padding-left: 1.25rem;
   margin-bottom: 0.85rem;
-  color: #334155;
+  color: #CBD5E1;
 }
 .markdown-body li {
   margin-bottom: 0.25rem;

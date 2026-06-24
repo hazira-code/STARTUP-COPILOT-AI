@@ -226,27 +226,27 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC] text-slate-800 relative">
+    <div className="min-h-screen bg-[#05070F] text-slate-200 relative">
       {/* Aurora Sky Moving Background */}
       <div className="aurora-bg">
-        <div className="aurora-orb w-[600px] h-[600px] bg-indigo-100/20 top-[-200px] left-[-100px]" />
-        <div className="aurora-orb w-[500px] h-[500px] bg-rose-100/15 bottom-[-100px] right-[-100px] [animation-delay:4s]" />
-        <div className="aurora-orb w-[400px] h-[400px] bg-cyan-100/20 top-[40%] left-[50%] [animation-delay:8s]" />
+        <div className="aurora-orb w-[600px] h-[600px] bg-indigo-500/10 top-[-200px] left-[-100px]" />
+        <div className="aurora-orb w-[500px] h-[500px] bg-rose-500/5 bottom-[-100px] right-[-100px] [animation-delay:4s]" />
+        <div className="aurora-orb w-[400px] h-[400px] bg-cyan-500/10 top-[40%] left-[50%] [animation-delay:8s]" />
       </div>
 
       {/* Main Grid Wrapper */}
       <div className="flex flex-col lg:flex-row min-h-screen">
         
         {/* Left Side Navigation bar */}
-        <aside className="w-full lg:w-72 bg-white/45 border-r border-slate-200/60 p-6 flex flex-col justify-between backdrop-blur-md relative z-10 shadow-sm">
+        <aside className="w-full lg:w-72 bg-slate-950/40 border-r border-slate-800/80 p-6 flex flex-col justify-between backdrop-blur-md relative z-10 shadow-sm">
           <div className="space-y-8">
             {/* Logo area */}
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shadow-md">
-                <Compass className="w-5 h-5 text-white animate-spin" style={{ animationDuration: "12s" }} />
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-md">
+                <Compass className="w-5 h-5 text-slate-950 animate-spin" style={{ animationDuration: "12s" }} />
               </div>
               <div>
-                <span className="font-display font-black text-sm tracking-tight text-slate-950 block">COPILOT AI</span>
+                <span className="font-display font-black text-sm tracking-tight text-white block">COPILOT AI</span>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest leading-none block mt-0.5 font-bold">STARTUP OS</span>
               </div>
             </div>
@@ -262,15 +262,15 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
                     onClick={() => setActiveTab(item.id)}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                       isActive 
-                        ? "bg-slate-950 text-white border-transparent font-bold shadow-md shadow-slate-950/5" 
-                        : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 border border-transparent"
+                        ? "bg-white text-slate-950 border-transparent font-bold shadow-md shadow-slate-950/5" 
+                        : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 border border-transparent"
                     }`}
                   >
                     <div className="flex items-center space-x-3">
-                      <Icon className={`w-4 h-4 ${isActive ? "text-brand-cyan" : "text-slate-400"}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? "text-brand-purple" : "text-slate-400"}`} />
                       <span>{item.label}</span>
                     </div>
-                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-brand-cyan" />}
+                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-brand-purple" />}
                   </button>
                 );
               })}
@@ -278,22 +278,22 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
           </div>
  
           {/* User profile footer controls */}
-          <div className="pt-6 border-t border-slate-200/60 mt-8 flex items-center justify-between">
+          <div className="pt-6 border-t border-slate-800/80 mt-8 flex items-center justify-between">
             <div className="flex items-center space-x-3 min-w-0">
               <img 
                 src={user.avatar} 
                 alt="user avatar" 
-                className="w-8 h-8 rounded-lg object-cover border border-slate-200" 
+                className="w-8 h-8 rounded-lg object-cover border border-slate-800" 
               />
               <div className="min-w-0">
-                <span className="text-xs font-semibold text-slate-900 block truncate">{user.name}</span>
-                <span className="text-[9px] font-mono text-slate-400 block truncate">{user.email}</span>
+                <span className="text-xs font-semibold text-white block truncate">{user.name}</span>
+                <span className="text-[9px] font-mono text-slate-500 block truncate">{user.email}</span>
               </div>
             </div>
  
             <button 
               onClick={onLogout}
-              className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-950 transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Terminate Sync"
             >
               <LogOut className="w-4 h-4" />
@@ -304,10 +304,10 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
         {/* Right main workspace content block */}
         <main className="flex-grow p-6 lg:p-10 overflow-y-auto relative z-10 max-w-7xl mx-auto w-full">
           {/* Header area */}
-          <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-6 border-b border-slate-200/60">
+          <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-6 border-b border-slate-800/80">
             <div>
               <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest leading-none block mb-1">Active Space</span>
-              <h2 className="font-display font-black text-2xl text-slate-950 tracking-tight leading-none uppercase">
+              <h2 className="font-display font-black text-2xl text-white tracking-tight leading-none uppercase">
                 {startup.name}
               </h2>
             </div>
