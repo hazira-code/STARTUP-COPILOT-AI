@@ -192,7 +192,7 @@ export interface UnicornResult {
 export interface ChatMessage {
   sender: "user" | "copilot";
   text: string;
-  timestamp: string;
+  timestamp?: string;
 }
 
 export interface BrandSuggestion {
