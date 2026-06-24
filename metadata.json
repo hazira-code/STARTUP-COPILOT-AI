@@ -1,0 +1,6 @@
+{
+  "name": "Startup Copilot AI",
+  "description": "The Ultimate AI Startup Operating System. Validate ideas, analyze competitors, generate pitch decks, discover revenue models, and receive AI mentorship.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
