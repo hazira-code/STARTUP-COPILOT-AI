@@ -18,6 +18,10 @@ import { MentorTab } from "./MentorTab";
 import { AdvancedTab } from "./AdvancedTab";
 import { AIMentorChat } from "./AIMentorChat";
 import { GalaxyCenter } from "./GalaxyCenter";
+import { 
+  DEMO_VALIDATION, DEMO_COMPETITORS, DEMO_MARKET, DEMO_REVENUE, 
+  DEMO_BUSINESS_PLAN, DEMO_PITCH_DECK, DEMO_ROADMAP, DEMO_LEAN_CANVAS, DEMO_INVESTOR 
+} from "../data";
 
 import { 
   Sparkles, Layers, Target, Compass, DollarSign, FileText, 
@@ -44,15 +48,15 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
   });
 
   // State Results
-  const [validatorResult, setValidatorResult] = useState<ValidationResult | null>(null);
-  const [competitorResult, setCompetitorResult] = useState<CompetitorResult | null>(null);
-  const [marketResult, setMarketResult] = useState<MarketResult | null>(null);
-  const [revenueResult, setRevenueResult] = useState<RevenueResult | null>(null);
-  const [leanCanvasResult, setLeanCanvasResult] = useState<LeanCanvasResult | null>(null);
-  const [businessPlanResult, setBusinessPlanResult] = useState<BusinessPlanResult | null>(null);
-  const [pitchDeckResult, setPitchDeckResult] = useState<PitchDeckResult | null>(null);
-  const [roadmapResult, setRoadmapResult] = useState<RoadmapResult | null>(null);
-  const [investorResult, setInvestorResult] = useState<InvestorResult | null>(null);
+  const [validatorResult, setValidatorResult] = useState<ValidationResult | null>(DEMO_VALIDATION);
+  const [competitorResult, setCompetitorResult] = useState<CompetitorResult | null>(DEMO_COMPETITORS);
+  const [marketResult, setMarketResult] = useState<MarketResult | null>(DEMO_MARKET);
+  const [revenueResult, setRevenueResult] = useState<RevenueResult | null>(DEMO_REVENUE);
+  const [leanCanvasResult, setLeanCanvasResult] = useState<LeanCanvasResult | null>(DEMO_LEAN_CANVAS);
+  const [businessPlanResult, setBusinessPlanResult] = useState<BusinessPlanResult | null>(DEMO_BUSINESS_PLAN);
+  const [pitchDeckResult, setPitchDeckResult] = useState<PitchDeckResult | null>({ slides: DEMO_PITCH_DECK });
+  const [roadmapResult, setRoadmapResult] = useState<RoadmapResult | null>(DEMO_ROADMAP);
+  const [investorResult, setInvestorResult] = useState<InvestorResult | null>(DEMO_INVESTOR);
   const [brandResult, setBrandResult] = useState<BrandResult | null>(null);
   const [logoSvg, setLogoSvg] = useState<string | null>(null);
 

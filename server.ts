@@ -40,25 +40,33 @@ async function queryGeminiJSON<T>(prompt: string, fallbackData: T): Promise<T> {
     return fallbackData;
   }
 
-  try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        temperature: 0.7,
-      },
-    });
+  const modelsToTry = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"];
+  let lastError: any = null;
 
-    const text = response.text;
-    if (text) {
-      return JSON.parse(text) as T;
+  for (const modelName of modelsToTry) {
+    try {
+      console.log(`Querying Gemini JSON using model: ${modelName}`);
+      const response = await ai.models.generateContent({
+        model: modelName,
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+          temperature: 0.7,
+        },
+      });
+
+      const text = response.text;
+      if (text) {
+        return JSON.parse(text) as T;
+      }
+    } catch (error) {
+      lastError = error;
+      console.warn(`Gemini JSON query failed on model ${modelName}:`, error);
     }
-    return fallbackData;
-  } catch (error) {
-    console.error("Gemini query error, using high-fidelity fallback:", error);
-    return fallbackData;
   }
+
+  console.error("All Gemini JSON model attempts failed. Using fallback dataset.", lastError);
+  return fallbackData;
 }
 
 // Helper to query Gemini text (for chatbot)
@@ -67,27 +75,39 @@ async function queryGeminiText(prompt: string, systemInstruction: string, fallba
     return fallbackText;
   }
 
-  try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: prompt,
-      config: {
-        systemInstruction,
-        temperature: 0.8,
+  const modelsToTry = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"];
+  let lastError: any = null;
+
+  for (const modelName of modelsToTry) {
+    try {
+      console.log(`Querying Gemini Text using model: ${modelName}`);
+      const response = await ai.models.generateContent({
+        model: modelName,
+        contents: prompt,
+        config: {
+          systemInstruction,
+          temperature: 0.8,
+        }
+      });
+      if (response.text) {
+        return response.text;
       }
-    });
-    return response.text || fallbackText;
-  } catch (error) {
-    console.error("Gemini text query error:", error);
-    return fallbackText;
+    } catch (error) {
+      lastError = error;
+      console.warn(`Gemini Text query failed on model ${modelName}:`, error);
+    }
   }
+
+  console.error("All Gemini Text model attempts failed. Using fallback text.", lastError);
+  return fallbackText;
 }
 
 // ----------------- ENDPOINTS -----------------
 
 // 1. Idea Validation Endpoint
-app.post("/api/copilot/validate", async (req, res) => {
-  const { name, description, industry, targetAudience, problemStatement, region } = req.body;
+app.post(["/api/copilot/validate", "/api/validate-idea"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, targetAudience, problemStatement, region } = startup || {};
 
   const prompt = `
     You are an expert venture capitalist and startup incubator director.
@@ -156,8 +176,9 @@ app.post("/api/copilot/validate", async (req, res) => {
 });
 
 // 2. Competitor Analysis Endpoint
-app.post("/api/copilot/competitors", async (req, res) => {
-  const { name, description, industry, region } = req.body;
+app.post(["/api/copilot/competitors", "/api/analyze-competitors"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, region } = startup || {};
 
   const prompt = `
     Analyze competitors for the startup concept:
@@ -223,8 +244,9 @@ app.post("/api/copilot/competitors", async (req, res) => {
 });
 
 // 3. Market Research TAM/SAM/SOM Endpoint
-app.post("/api/copilot/market", async (req, res) => {
-  const { name, description, industry, region } = req.body;
+app.post(["/api/copilot/market", "/api/explore-market"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, region } = startup || {};
 
   const prompt = `
     Perform market research for:
@@ -289,8 +311,9 @@ app.post("/api/copilot/market", async (req, res) => {
 });
 
 // 4. Revenue Model Endpoint
-app.post("/api/copilot/revenue", async (req, res) => {
-  const { name, description, industry } = req.body;
+app.post(["/api/copilot/revenue", "/api/generate-revenue"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry } = startup || {};
 
   const prompt = `
     Suggest revenue models and monetization paths for the startup:
@@ -356,8 +379,9 @@ app.post("/api/copilot/revenue", async (req, res) => {
 });
 
 // 5. Business Plan Endpoint
-app.post("/api/copilot/business-plan", async (req, res) => {
-  const { name, description, industry, targetAudience, problemStatement, region } = req.body;
+app.post(["/api/copilot/business-plan", "/api/generate-plan"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, targetAudience, problemStatement, region } = startup || {};
 
   const prompt = `
     You are an elite business planner.
@@ -398,8 +422,9 @@ app.post("/api/copilot/business-plan", async (req, res) => {
 });
 
 // 6. Pitch Deck Generator Endpoint
-app.post("/api/copilot/pitch-deck", async (req, res) => {
-  const { name, description, industry, targetAudience, problemStatement } = req.body;
+app.post(["/api/copilot/pitch-deck", "/api/generate-pitch"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, targetAudience, problemStatement } = startup || {};
 
   const prompt = `
     Generate a 12-slide investor pitch deck structure for:
@@ -446,8 +471,9 @@ app.post("/api/copilot/pitch-deck", async (req, res) => {
 });
 
 // 7. Roadmap Generator Endpoint
-app.post("/api/copilot/roadmap", async (req, res) => {
-  const { name, description, industry } = req.body;
+app.post(["/api/copilot/roadmap", "/api/generate-roadmap"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry } = startup || {};
 
   const prompt = `
     Generate a 30-day, 90-day, 6-month, and 1-year operational roadmap for:
@@ -520,8 +546,9 @@ app.post("/api/copilot/roadmap", async (req, res) => {
 });
 
 // 8. Lean Canvas Endpoint
-app.post("/api/copilot/lean-canvas", async (req, res) => {
-  const { name, description, industry, targetAudience, problemStatement } = req.body;
+app.post(["/api/copilot/lean-canvas", "/api/generate-canvas"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, targetAudience, problemStatement } = startup || {};
 
   const prompt = `
     Generate a complete 9-block Lean Canvas for:
@@ -586,6 +613,45 @@ app.post("/api/copilot/lean-canvas", async (req, res) => {
       "Starter Subscription Plan ($29/mo)",
       "Team Growth Subscription Plan ($89/mo)",
       "Custom Enterprise Single-Event Reports (Pay-Per-Analysis)"
+    ]
+  };
+
+  const result = await queryGeminiJSON(prompt, fallback);
+  res.json(result);
+});
+
+// 8.5. Investor Discovery Endpoint
+app.post(["/api/copilot/investors", "/api/discover-investors"], async (req, res) => {
+  const startup = req.body.startup || req.body;
+  const { name, description, industry, region } = startup || {};
+
+  const prompt = `
+    You are an expert venture capitalist. Generate a recommended seed funding ask, equity dilution play, capital allocation strategy, and a list of 4 highly aligned venture funds or angel syndicates for the following startup:
+    Name: ${name}
+    Description: ${description}
+    Industry: ${industry}
+    Region: ${region}
+
+    Return JSON structure:
+    {
+      "fundingAsk": "string (e.g. $1.5M Seed round)",
+      "equityDilutionExplanation": "string (e.g. Based on a $7.5M pre-money valuation...)",
+      "capitalAllocation": "string (e.g. 60% Engineering, 30% Growth, 10% Operations...)",
+      "investorList": [
+        { "name": "Investor/Fund Name", "thesis": "Venture thesis", "checkSize": "e.g. $250k - $1M", "region": "Geography focus", "matchScore": number (0-100) }
+      ]
+    }
+  `;
+
+  const fallback = {
+    fundingAsk: "$1.5M Seed Ask",
+    equityDilutionExplanation: "Based on a target pre-money valuation of $7.5M, raising a $1.5M Seed round yields a post-money dilution profile of 16.7%.",
+    capitalAllocation: "60% Engineering ($900k) to scale the ML prediction cores, 30% Product-Led Growth ($450k) to acquire SRE accounts, 10% Operations & compliance ($150k).",
+    investorList: [
+      { name: "First Round Capital", thesis: "Seed-stage developer tools and enterprise software platforms.", checkSize: "$500k - $2M", region: "North America", matchScore: 94 },
+      { name: "Sequoia Capital", thesis: "High-conviction AI automation, infrastructure systems, and developer-first platforms.", checkSize: "$1M - $5M", region: "Global", matchScore: 91 },
+      { name: "Y Combinator", thesis: "Pre-seed standard terms accelerator with extensive alumni network.", checkSize: "$500k flat", region: "Global", matchScore: 88 },
+      { name: "Naval Ravikant Syndicate", thesis: "Deep tech, open source, and capital-efficient software solutions.", checkSize: "$100k - $1M", region: "Remote", matchScore: 85 }
     ]
   };
 
@@ -690,18 +756,21 @@ app.post("/api/copilot/unicorn", async (req, res) => {
 });
 
 // 11. AI Startup Mentor Chatbot Endpoint
-app.post("/api/copilot/mentor", async (req, res) => {
-  const { message, history, startupContext } = req.body;
+app.post(["/api/copilot/mentor", "/api/mentor-chat"], async (req, res) => {
+  const { message, messages, startupContext, startup } = req.body;
+  const actualMessage = message || (messages && messages.length > 0 ? messages[messages.length - 1].text : "");
+  const history = messages || req.body.history || [];
+  const context = startupContext || startup || {};
 
   const systemInstruction = `
     You are 'Copilot Prime', the ultimate holographic AI startup co-founder and mentor.
     You possess the wisdom of Steve Jobs, the operational rigor of a Sequoia Partner, and the design standard of Jony Ive.
     Keep your guidance highly practical, actionable, energetic, and focused on founder velocity.
-    Reference the user's startup if details are provided: ${JSON.stringify(startupContext || {})}.
+    Reference the user's startup if details are provided: ${JSON.stringify(context || {})}.
   `;
 
   const prompt = `
-    User question: ${message}
+    User question: ${actualMessage}
     Previous chat history: ${JSON.stringify(history || [])}
   `;
 
@@ -743,26 +812,44 @@ app.post("/api/copilot/mentor-stream", async (req, res) => {
   });
 
   if (ai && GEMINI_API_KEY) {
-    try {
-      const responseStream = await ai.models.generateContentStream({
-        model: "gemini-3.5-flash",
-        contents,
-        config: {
-          systemInstruction,
-          temperature: 0.8,
-        }
-      });
+    const modelsToTry = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"];
+    let streamStarted = false;
+    let lastError: any = null;
 
-      for await (const chunk of responseStream) {
-        const text = chunk.text;
-        if (text) {
-          res.write(`data: ${JSON.stringify({ text })}\n\n`);
+    for (const modelName of modelsToTry) {
+      try {
+        console.log(`Starting Gemini stream with model: ${modelName}`);
+        const responseStream = await ai.models.generateContentStream({
+          model: modelName,
+          contents,
+          config: {
+            systemInstruction,
+            temperature: 0.8,
+          }
+        });
+
+        streamStarted = true;
+        for await (const chunk of responseStream) {
+          const text = chunk.text;
+          if (text) {
+            res.write(`data: ${JSON.stringify({ text })}\n\n`);
+          }
+        }
+        res.write("data: [DONE]\n\n");
+        res.end();
+        break; // Successfully completed stream
+      } catch (error) {
+        lastError = error;
+        console.warn(`Gemini stream failed on model ${modelName}:`, error);
+        // If we failed after writing some stream data, we can't cleanly try another model without corrupting the output, so break
+        if (streamStarted) {
+          break;
         }
       }
-      res.write("data: [DONE]\n\n");
-      res.end();
-    } catch (error) {
-      console.error("Gemini streaming error, falling back to simulated stream:", error);
+    }
+
+    if (!streamStarted) {
+      console.error("All Gemini stream attempts failed. Falling back to simulated stream.", lastError);
       await streamFallback(res, message, startupContext);
     }
   } else {
@@ -805,7 +892,7 @@ What specific operational or funding hurdle should we tackle next? Let's keep mo
 }
 
 // 12. Startup Name & Brand Generator
-app.post("/api/copilot/generate-names", async (req, res) => {
+app.post(["/api/copilot/generate-names", "/api/generate-names"], async (req, res) => {
   const { description, industry, keywords } = req.body;
 
   const prompt = `
@@ -835,7 +922,7 @@ app.post("/api/copilot/generate-names", async (req, res) => {
 });
 
 // 13. Simulated SVG Logo Generator
-app.post("/api/copilot/generate-logo", (req, res) => {
+app.post(["/api/copilot/generate-logo", "/api/generate-logo"], (req, res) => {
   const { name, colorTheme } = req.body;
   
   // Return interactive, stylish modern SVG markup tailored to their startup name and theme

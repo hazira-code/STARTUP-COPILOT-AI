@@ -313,6 +313,18 @@ export const DEMO_UNICORN: UnicornResult = {
 };
 
 // Simulated Investors list
+export const DEMO_INVESTOR = {
+  fundingAsk: "$1.5M Seed Ask",
+  equityDilutionExplanation: "Based on a target pre-money valuation of $7.5M, raising a $1.5M Seed round yields a post-money dilution profile of 16.7%.",
+  capitalAllocation: "60% Engineering ($900k) to scale the ML prediction cores, 30% Product-Led Growth ($450k) to acquire SRE accounts, 10% Operations & compliance ($150k).",
+  investorList: [
+    { name: "First Round Capital", thesis: "Seed-stage developer tools and enterprise software platforms.", checkSize: "$500k - $2M", region: "North America", matchScore: 94 },
+    { name: "Sequoia Capital", thesis: "High-conviction AI automation, infrastructure systems, and developer-first platforms.", checkSize: "$1M - $5M", region: "Global", matchScore: 91 },
+    { name: "Y Combinator", thesis: "Pre-seed standard terms accelerator with extensive alumni network.", checkSize: "$500k flat", region: "Global", matchScore: 88 },
+    { name: "Naval Ravikant Syndicate", thesis: "Deep tech, open source, and capital-efficient software solutions.", checkSize: "$100k - $1M", region: "Remote", matchScore: 85 }
+  ]
+};
+
 export const MOCK_INVESTORS = [
   { name: "Sequoia Capital", type: "Venture Capital", stage: "Seed & Series A", range: "$500k - $5M", focus: "AI, B2B SaaS, Infrastructure", location: "Menlo Park, CA" },
   { name: "Y Combinator", type: "Accelerator", stage: "Pre-seed", range: "$500k flat", focus: "All Verticals, Technology-First", location: "San Francisco, CA" },
